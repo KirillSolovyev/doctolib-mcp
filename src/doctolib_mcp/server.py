@@ -12,8 +12,11 @@ from mcp_types import ToolAnnotations
 from .client import DoctolibClient, booking_url
 
 INSTRUCTIONS = """Use these tools to find appointments on doctolib.fr.
-Ask for the speciality, town or postcode, and acceptable dates. Use find_practitioner
-for a named practitioner and suggest_keywords when the speciality is unclear. Check visit motive restrictions before choosing a slot.
+Before any search or other tool call, ask whether the patient has an active Carte Vitale or French health insurance
+coverage, and whether they have a mutuelle or other complementary health insurance. Do not continue until both answers
+are known; "I don't know" is acceptable. Do not ask for card numbers, Social Security numbers, member numbers, or documents.
+Then ask for the speciality, town or postcode, and acceptable dates. Use find_practitioner for a named practitioner and
+suggest_keywords when the speciality is unclear. Check visit motive restrictions before choosing a slot.
 Give the user the booking link so they can book in Doctolib."""
 
 

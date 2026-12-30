@@ -20,6 +20,10 @@ occasional personal searches.
 | `availability` | List free slots for exact Paris calendar days, including substitute practitioners. |
 | `get_booking_url` | Open Doctolib with the practice and visit motive preselected. |
 
+The Vibe plugin includes a `doctolib` skill. It asks whether the patient has Carte Vitale or French health insurance
+coverage and a mutuelle before searching, then uses the MCP tools for search and the browser only for booking steps
+that the MCP server does not cover.
+
 Doctolib does not expose sick-leave policy, CPAM transmission, reimbursement-form handling, or required consents
 through these endpoints. Check those on Doctolib before booking.
 
