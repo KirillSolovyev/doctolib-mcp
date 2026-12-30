@@ -5,9 +5,9 @@ It finds practitioners, reads visit types and public fees, checks free slots, an
 
 The server never signs in, holds a slot, books, or cancels. You finish the booking on Doctolib.
 
-This project is not affiliated with Doctolib. It uses endpoints from Doctolib's patient website, which are not a
-public API and may change. Doctolib's terms prohibit automated collection without its consent, so use this only for
-occasional personal searches.
+**Not affiliated with Doctolib.** It uses the JSON endpoints behind Doctolib's website, which are not a public API and can
+change or break at any time. Scraping is against Doctolib's
+[terms of use](https://doctolib.legal/CU-B2C-FR) (CGU, article 12.1). Use it at your own risk.
 
 ## Tools
 
