@@ -24,5 +24,9 @@ dev = [
     "ruff>=0.17.8",
 ]
 
+[tool.uv]
+# Wait before using new releases, to reduce exposure to compromised packages.
+exclude-newer = "2 days"
+
 [tool.ruff]
 line-length = 120
