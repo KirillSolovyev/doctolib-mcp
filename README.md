@@ -67,60 +67,26 @@ Start a new Claude Code session after adding the server.
 
 ## Add to Mistral Vibe
 
-Vibe Desktop loads local MCP servers through plugins. Create a plugin folder:
+This repository is also a Vibe plugin. Install [uv](https://docs.astral.sh/uv/), then clone it into Vibe's user
+plugin folder:
 
 ```sh
-mkdir -p ~/.vibe/plugins/doctolib/bin
+mkdir -p ~/.vibe/plugins
+git clone https://github.com/KirillSolovyev/doctolib-mcp.git ~/.vibe/plugins/doctolib
 ```
 
-Create `~/.vibe/plugins/doctolib/plugin.json`:
+Restart Vibe Desktop. If **doctolib** is off, open **Plugins → Installed** and turn it on, then start a new chat. In
+Vibe CLI, run `/reload-plugins` or start a new session.
 
-```json
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "doctolib",
-  "version": "0.1.0",
-  "description": "Search Doctolib practitioners and appointment availability.",
-  "license": "MIT",
-  "extensions": {
-    "ai.mistral.vibe": {
-      "schemaVersion": 1,
-      "toolNamespace": "doctolib"
-    }
-  }
-}
-```
+The first launch can take a few seconds while `uv` installs the Python dependencies in Vibe's plugin data folder.
 
-Create `~/.vibe/plugins/doctolib/mcp.json`:
-
-```json
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
-  "mcpServers": {
-    "doctolib": {
-      "type": "stdio",
-      "command": "./bin/doctolib-mcp",
-      "args": []
-    }
-  }
-}
-```
-
-Create `~/.vibe/plugins/doctolib/bin/doctolib-mcp`, replacing the path with your checkout:
+To update the plugin:
 
 ```sh
-#!/bin/sh
-exec /absolute/path/to/doctolib-mcp/.venv/bin/doctolib-mcp "$@"
+git -C ~/.vibe/plugins/doctolib pull
 ```
 
-Make it executable:
-
-```sh
-chmod 755 ~/.vibe/plugins/doctolib/bin/doctolib-mcp
-```
-
-Restart Vibe Desktop, then open **Plugins → Installed** and turn on **doctolib** if it is off. Start a new chat after
-enabling it. In Vibe CLI, run `/reload` or start a new session.
+Restart Vibe Desktop or run `/reload-plugins` after updating.
 
 Do not also add Doctolib under `[[mcp_servers]]` in `~/.vibe/config.toml`; the plugin is enough.
 

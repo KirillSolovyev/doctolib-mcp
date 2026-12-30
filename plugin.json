@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "doctolib",
+  "version": "0.1.0",
+  "description": "Search Doctolib practitioners and appointment availability.",
+  "author": {
+    "name": "Kirill Solovyev"
+  },
+  "repository": "https://github.com/KirillSolovyev/doctolib-mcp",
+  "license": "MIT",
+  "extensions": {
+    "ai.mistral.vibe": {
+      "schemaVersion": 1,
+      "toolNamespace": "doctolib"
+    }
+  }
+}
